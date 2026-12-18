@@ -146,15 +146,15 @@
       '<h2 class="sect">Getting around</h2><div class="box"><ul class="ways">' +
       "<li>" + ic("grab") + "<span><b>GrabCar Plus (6-seater)</b>Fits all five. Use it for every road trip.</span></li>" +
       "<li>" + ic("lrt") + "<span><b>Abdullah Hukum LRT</b>A short walk from ViiA, on the Kelana Jaya Line.</span></li>" +
-      "<li>" + ic("train") + "<span><b>Airport</b>KLIA Ekspres to KL Sentral, then 1 LRT stop. Or a 6-seater Grab.</span></li>" +
-      "<li>" + ic("stay") + "<span><b>ViiA Residences, KL Eco City</b>Check-in 3:00 PM Sat. The concierge holds bags on arrival and departure.</span></li>" +
+      "<li>" + ic("train") + "<span><b>Airport</b>Arrival: pre-booked private pickup, 45 to 55 min. Departure: Grab to KLIA, or KLIA Ekspres from KL Sentral.</span></li>" +
+      "<li>" + ic("stay") + "<span><b>ViiA Residences, KL Eco City</b>Check-in 3:00 PM Sat. The concierge holds bags on arrival and departure. Mid Valley is across the link bridge.</span></li>" +
       "<li>" + ic("umbrella") + "<span><b>Rain plan</b>Heavy rain on Wednesday morning? Swap Day 3 and Day 5.</span></li>" +
       "</ul></div></div>";
   }
 
   // ---------- budget view ----------
   function renderBudget() {
-    var maxDay = 220, maxCat = 2400;
+    var maxDay = 260, maxCat = 2700;
     function bar(min, max, scale) { return '<div class="range"><i style="left:' + (min / scale * 100).toFixed(1) + "%;width:" + ((max - min) / scale * 100).toFixed(1) + '%"></i></div>'; }
     var perDay = T.days.map(function (d, i) {
       var dt = day(d.date);
@@ -166,7 +166,7 @@
     return '<div class="view-in"><div class="total"><p>Estimated 5-day total for the group</p><b>' + rm(T.budgetTotal[0]) + " to " + T.budgetTotal[1].toLocaleString("en-US") + "</b><p>" + rm(T.budgetPer[0]) + " to " + T.budgetPer[1] + " per person</p></div>" +
       '<h2 class="sect">By category</h2><div class="box"><ul class="bars">' + cats + "</ul></div>" +
       '<h2 class="sect">Per person, by day</h2><div class="box"><ul class="bars">' + perDay + "</ul></div>" +
-      '<p class="fine">Excludes hotel, flights and airport transfers. Day 2 includes the optional theme park.</p></div>';
+      '<p class="fine">Excludes hotel, flights, clothes shopping and the pre-booked airport pickup. Day 2 includes the optional theme park.</p></div>';
   }
 
   // ---------- routing ----------
