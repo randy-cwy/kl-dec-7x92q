@@ -6,7 +6,7 @@
 <title>KL trip, 19 to 23 Dec</title>
 <meta name="description" content="Day-by-day plan for a 5-day family trip to Kuala Lumpur.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#fbf6ea">
+<meta name="theme-color" content="#e2eefa" id="theme-color">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -45,24 +45,45 @@
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="17.5" r=".8"/></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3.5 7.5h14a3 3 0 0 1 3 3v8h-17Z"/><path d="M3.5 7.5l11-3.5v3.5"/><circle cx="16.5" cy="13.5" r=".8"/></symbol>
+    <symbol id="w-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="w-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></symbol>
+    <symbol id="w-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 7 18.5Z"/></symbol>
+    <symbol id="w-psun" viewBox="0 0 24 24"><path d="M8.5 2.5V4M2.5 8.5H4M4.3 4.3l1 1M12.7 4.3l-1 1"/><path d="M5.3 11.3a3.5 3.5 0 0 1 6.4-4.2"/><path d="M9 20h9a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.2A2.9 2.9 0 0 0 9 20Z"/></symbol>
+    <symbol id="w-pmoon" viewBox="0 0 24 24"><path d="M11.5 4.3A4.6 4.6 0 0 0 4.6 10a4.5 4.5 0 0 0 2.9 2"/><path d="M9 20h9a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.2A2.9 2.9 0 0 0 9 20Z"/></symbol>
+    <symbol id="w-rain" viewBox="0 0 24 24"><path d="M7 15h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 7 15Z"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/></symbol>
+    <symbol id="w-storm" viewBox="0 0 24 24"><path d="M7 15h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 7 15Z"/><path d="M12.8 16.5l-2.3 3.2h3l-2 3"/></symbol>
+    <symbol id="w-fog" viewBox="0 0 24 24"><path d="M4 9h16M6 13h12M4 17h16"/></symbol>
+    <symbol id="w-drop" viewBox="0 0 24 24"><path d="M12 3.5s5.5 6 5.5 10a5.5 5.5 0 0 1-11 0c0-4 5.5-10 5.5-10Z"/></symbol>
   </defs>
 </svg>
 
-<header class="hero">
-  <div class="hero-copy">
-    <p class="hero-status" id="status">Kuala Lumpur, December 2026</p>
-    <h1>Kuala<br>Lumpur</h1>
+<header class="hero" id="hero" data-sky="clear">
+  <div class="hero-in">
+    <div class="hero-row">
+      <div class="hero-copy">
+        <p class="hero-status" id="status">Kuala Lumpur, December 2026</p>
+        <h1>Kuala<br>Lumpur</h1>
+      </div>
+      <button class="wx is-loading" id="wx" type="button" aria-expanded="false" aria-controls="wx-more" aria-label="Weather forecast, tap for hourly details">
+        <span class="wx-loc" id="wx-loc">KL Eco City</span>
+        <span class="wx-now"><svg class="wi" id="wx-icon" aria-hidden="true"><use href="#w-cloud"/></svg><b id="wx-temp">--°</b></span>
+        <span class="wx-cond" id="wx-cond">Loading</span>
+        <span class="wx-next" id="wx-next">
+          <span class="wx-h"><i>--</i><span class="sk"></span><em></em></span>
+          <span class="wx-h"><i>--</i><span class="sk"></span><em></em></span>
+        </span>
+      </button>
+    </div>
     <p class="hero-dates">Sat 19 to Wed 23 December</p>
-    <p class="hero-party">Family of five, staying at ViiA Residences</p>
+    <p class="hero-party">Family of five at ViiA Residences</p>
+    <p class="wx-alert" id="wx-alert" hidden></p>
+    <div class="wx-more" id="wx-more" hidden>
+      <ol class="wx-strip" id="wx-strip"></ol>
+      <p class="wx-meta"><span id="wx-meta">Updating...</span> <button type="button" class="wx-refresh" id="wx-refresh">Refresh</button></p>
+      <p class="wx-src">Forecast data by Open-Meteo.com</p>
+    </div>
   </div>
   <svg class="skyline" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle cx="318" cy="52" r="26" fill="#f8dd8f"/>
-    <circle cx="318" cy="52" r="38" fill="#f8dd8f" opacity=".25"/>
-    <g fill="#ffffff" opacity=".9">
-      <path d="M38 42h42a9 9 0 0 0-14-9 12 12 0 0 0-22 3 7 7 0 0 0-6 6Z"/>
-      <path d="M236 28h34a7 7 0 0 0-11-7 9 9 0 0 0-17 2 5 5 0 0 0-6 5Z"/>
-      <path d="M340 86h40a8 8 0 0 0-13-8 11 11 0 0 0-21 3 6 6 0 0 0-6 5Z"/>
-    </g>
     <path fill="#e3eef9" d="M0 160V112h14v-10h16v14h10V96h18v20h12v-8h16v52Zm118 0v-46h14V90h20v70Zm118 0V98h18v-8h22v12h12v-6h20v18h14V88h20v18h14v12h16v8h12v34Z"/>
     <g fill="#b9d4ee">
       <path d="M88 160V64h-1.5a1.5 1.5 0 0 1 0-3h1.5v-4h4v4h1.5a1.5 1.5 0 0 1 0 3H92v96Z"/>
@@ -111,5 +132,6 @@
 
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
+<script src="js/weather.js"></script>
 </body>
 </html>

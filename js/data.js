@@ -7,10 +7,12 @@ window.TRIP = {
   party: "2 adults and 3 teens (17, 17, 15)",
   base: "ViiA Residences, KL Eco City",
   flightOut: "18:30",
+  // Weather location before and after the trip
+  wxBase: { name: "KL Eco City", lat: 3.1178, lon: 101.6747 },
 
   days: [
     {
-      id: "day-1", date: "2026-12-19", title: "Arrival, Mid Valley and bowling",
+      id: "day-1", wx: { name: "Mid Valley", lat: 3.1178, lon: 101.6770 }, date: "2026-12-19", title: "Arrival, Mid Valley and bowling",
       area: "KL Eco City, Mid Valley, Chow Kit", spend: [125, 180],
       notes: [
         { icon: "umbrella", text: "Afternoon thunderstorms are likely, so the day stays indoors." },
@@ -52,7 +54,7 @@ window.TRIP = {
       ]
     },
     {
-      id: "day-2", date: "2026-12-20", title: "Bukit Bintang and Jalan Alor",
+      id: "day-2", wx: { name: "Bukit Bintang", lat: 3.1466, lon: 101.7101 }, date: "2026-12-20", title: "Bukit Bintang and Jalan Alor",
       area: "Bukit Bintang and Pudu", spend: [170, 240],
       notes: [
         { icon: "clock", text: "Reach Dragon-i just before 6:00 PM to beat the Sunday dinner rush." },
@@ -104,7 +106,7 @@ window.TRIP = {
       ]
     },
     {
-      id: "day-3", date: "2026-12-21", title: "Dim sum, Sunway and Futuremade",
+      id: "day-3", wx: { name: "Sunway", lat: 3.0731, lon: 101.6070 }, date: "2026-12-21", title: "Dim sum, Sunway and Futuremade",
       area: "Subang Jaya, Sunway and PJ", spend: [75, 125],
       notes: [
         { icon: "clock", text: "Early start: leave ViiA at 8:00 AM." },
@@ -135,7 +137,7 @@ window.TRIP = {
       ]
     },
     {
-      id: "day-4", date: "2026-12-22", title: "Chinatown walking loop",
+      id: "day-4", wx: { name: "Chinatown", lat: 3.1433, lon: 101.6977 }, date: "2026-12-22", title: "Chinatown walking loop",
       area: "Chinatown and Mid Valley", spend: [75, 120],
       notes: [
         { icon: "walk", text: "No Grabs needed today. It is all LRT and short walks." },
@@ -182,7 +184,7 @@ window.TRIP = {
       ]
     },
     {
-      id: "day-5", date: "2026-12-23", title: "Luge, lunch, fly home",
+      id: "day-5", wx: { name: "Rawang", lat: 3.2233, lon: 101.5508 }, wxLater: { from: "12:15", name: "Pudu", lat: 3.1210, lon: 101.7290 }, date: "2026-12-23", title: "Luge, lunch, fly home",
       area: "Rawang, Pudu, KL Eco City", spend: [135, 165],
       notes: [
         { icon: "shoe", text: "Closed-toe shoes for everyone at the luge." },

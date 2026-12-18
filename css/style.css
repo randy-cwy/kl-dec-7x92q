@@ -23,8 +23,9 @@
 }
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
 svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -32,15 +33,67 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;background:linear-gradient(180deg,#e2eefa 0%,#edf3f8 55%,var(--paper) 100%);padding-top:env(safe-area-inset-top);overflow:hidden}
-.hero-copy{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:20px 20px 0}
-.hero-status{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:5px 12px 5px 10px;background:rgba(255,255,255,.75);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink)}
-.hero-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#5f9ed8;box-shadow:0 0 0 3px rgba(95,158,216,.25)}
-.hero h1{margin:0;font:400 clamp(52px,15.5vw,88px)/.9 var(--display);letter-spacing:-.015em;color:var(--ink)}
-.hero-dates{margin:14px 0 2px;font-size:18px;font-weight:700}
-.hero-party{margin:0;color:var(--ink-2);font-size:15px}
-.skyline{display:block;width:100%;height:124px;margin-top:-4px}
-@media (min-width:640px){.skyline{height:190px}}
+/* Sky tint follows the live forecast: clear, cloudy, rain, storm, night. */
+.hero{--sky-a:#e2eefa;--sky-b:#eef4f9;position:relative;background:linear-gradient(180deg,var(--sky-a) 0%,var(--sky-b) 62%,var(--paper) 100%);padding-top:env(safe-area-inset-top);overflow:hidden}
+.hero[data-sky="cloudy"]{--sky-a:#e3e9f1;--sky-b:#eff2f5}
+.hero[data-sky="rain"]{--sky-a:#d9e3ee;--sky-b:#e9eef3}
+.hero[data-sky="storm"]{--sky-a:#d3dbe7;--sky-b:#e6eaf0}
+.hero[data-sky="night"]{--sky-a:#d6e0ee;--sky-b:#e8edf4}
+.hero-in{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:18px 20px 0}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.hero-status{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:5px 12px 5px 10px;background:rgba(255,255,255,.7);border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.hero-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#5f9ed8;box-shadow:0 0 0 3px rgba(95,158,216,.22)}
+.hero h1{margin:0;font:400 clamp(48px,14vw,84px)/.9 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.hero-dates{margin:16px 0 1px;font-size:17px;font-weight:700;letter-spacing:-.005em}
+.hero-party{margin:0;color:var(--ink-2);font-size:14.5px}
+.skyline{display:block;width:100%;height:112px;margin-top:2px;opacity:.9}
+@media (min-width:640px){.skyline{height:170px}}
+
+/* Weather card */
+.wx{display:grid;gap:2px;width:132px;padding:12px 12px 10px;border:0;border-radius:20px;text-align:left;cursor:pointer;color:var(--ink);
+  background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 10px 24px -18px rgba(30,51,84,.55);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .15s,background .2s}
+.wx:active{transform:scale(.97)}
+.wx[aria-expanded="true"]{background:rgba(255,255,255,.85)}
+.wx-loc{display:block;font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx-now{display:flex;align-items:center;gap:6px;margin-top:2px}
+.wi{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wx-now b{font:400 32px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wx-cond{display:block;font-size:12.5px;font-weight:600;color:#3a4c6b;line-height:1.3;min-height:16px}
+.wx-next{display:grid;gap:3px;margin-top:7px;padding-top:7px;border-top:1px solid rgba(30,51,84,.1)}
+.wx-h{display:grid;grid-template-columns:38px 18px 1fr;align-items:center;gap:4px;font-size:12px;font-variant-numeric:tabular-nums}
+.wx-h i{font-style:normal;font-weight:600;color:var(--ink-2)}
+.wx-h .wi{width:17px;height:17px}
+.wx-h em{font-style:normal;font-weight:700;text-align:right;color:#3f6fa6}
+.wx-h em.wet{color:#24589a}
+.wx .sk{display:block;width:16px;height:12px;border-radius:4px;background:rgba(30,51,84,.08)}
+.wx.is-loading .wx-now b,.wx.is-loading .wx-cond{color:transparent;background:rgba(30,51,84,.08);border-radius:6px}
+.wx.is-loading .wx-now b{min-width:48px}
+.wx.is-loading{animation:wxload 1.4s ease-in-out infinite}
+@keyframes wxload{50%{opacity:.6}}
+
+/* Rain heads-up under the dates */
+.wx-alert{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.66);font-size:14px;font-weight:600;color:#24456f}
+.wx-alert .wi{width:18px;height:18px;color:#3f78b8}
+
+/* Expanded hourly strip */
+.wx-more{margin:12px 0 0;padding:12px 0 10px;border-radius:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.wx-more:not([hidden]){animation:wxopen .22s ease-out}
+@keyframes wxopen{from{opacity:0;transform:translateY(-4px)}}
+.wx-strip{display:flex;gap:4px;list-style:none;margin:0;padding:0 8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.wx-strip::-webkit-scrollbar{display:none}
+.wx-strip li{flex:1 0 54px;scroll-snap-align:start;display:grid;justify-items:center;gap:4px;padding:6px 2px;border-radius:12px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.wx-strip li.cur{background:rgba(207,226,244,.7)}
+.wx-strip li i{font-style:normal;font-weight:600;color:var(--ink-2)}
+.wx-strip li b{font-size:15px;font-weight:700}
+.wx-strip li em{display:flex;align-items:center;gap:1px;font-style:normal;font-weight:700;color:#3f6fa6;font-size:12px}
+.wx-strip li em .wi{width:11px;height:11px;stroke-width:2.2}
+.wx-strip .wi{width:22px;height:22px}
+.wx-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 0;padding:0 14px;font-size:12px;color:var(--ink-2)}
+.wx-src{margin:2px 0 0;padding:0 14px;font-size:11px;color:var(--ink-2);opacity:.8}
+.wx-refresh{border:0;background:none;padding:6px 0 6px 8px;min-height:32px;font-size:12.5px;font-weight:700;color:#3f6fa6;cursor:pointer}
+
+@media (max-width:360px){.wx{width:118px;padding:10px}.hero h1{font-size:44px}}
 
 /* ---------- Ticket-stub strip ---------- */
 .strip{position:sticky;top:0;z-index:10;background:rgba(251,246,234,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top);transition:box-shadow .2s}

@@ -1,7 +1,7 @@
 // Offline cache. Bump VERSION whenever any file changes so phones pick up the update.
-const VERSION = "kl-trip-v3";
+const VERSION = "kl-trip-v4";
 const FILES = [
-  "./", "index.html", "css/style.css", "js/data.js", "js/app.js",
+  "./", "index.html", "css/style.css", "js/data.js", "js/app.js", "js/weather.js",
   "assets/fonts/young-serif.woff2", "assets/fonts/plus-jakarta-sans.woff2",
   "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/apple-touch-icon.png",
   "manifest.webmanifest"

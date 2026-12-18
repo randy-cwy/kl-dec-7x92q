@@ -224,8 +224,7 @@
   var start = location.hash.slice(1);
   if (ids.indexOf(start) < 0) start = ti >= 0 ? T.days[ti].id : (load(KEY_TAB) || "plan");
   show(start, { fromHash: true, instant: true, keepScroll: true });
-  // During the trip, open straight onto today's plan
-  if (ti >= 0 && start === T.days[ti].id) window.scrollTo(0, document.querySelector(".hero").offsetHeight);
+
 
   // Refresh the Now card each minute on today's view
   setInterval(function () {
