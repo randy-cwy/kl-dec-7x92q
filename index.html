@@ -3,415 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KL trip itinerary</title>
+<title>KL trip, 19 to 23 Dec</title>
+<meta name="description" content="Day-by-day plan for a 5-day family trip to Kuala Lumpur.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf6ea">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#d6e7f7">
-<script>document.documentElement.classList.add('js')</script>
-<style>
-:root{
-  /* layout: sticky tab bar, one day per tab, timeline cards with a time rail. Pastel blue on cream. */
-  --bg:#fbf5e6;--card:#fffdf8;--ink:#22364d;--muted:#5b6b7d;--line:#e8dfca;
-  --blue:#bcd9f2;--blue-soft:#dcebf8;--accent:#2f6aa3;--on-accent:#ffffff;--warm:#8a4a1a;--warm-bg:#fbe4d0;
-  --display:ui-serif,Georgia,'Iowan Old Style','Times New Roman',serif;--body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="KL Trip">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<style>
-.hero{background:var(--blue-soft);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.top{padding:18px 16px 16px;max-width:640px;margin:0 auto}
-.top .kicker{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-.top h1{margin:2px 0 6px;font:700 30px/1.1 var(--display);text-wrap:balance}
-.top p{margin:0;color:var(--muted);font-size:15px}
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);}
-.tabs-in{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:640px;margin:0 auto;scrollbar-width:none;scroll-snap-type:x proximity}
-.tabs-in::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 14px;font:500 14px/1.25 var(--body);text-align:center;min-width:64px;cursor:pointer}
-.tab b{display:block;font-size:15px}
-.tab small{display:block;color:var(--muted);font-size:12px}
-.tab[aria-selected="true"]{background:var(--blue);border-color:var(--accent);color:var(--ink)}
-.tab[aria-selected="true"] small{color:var(--ink);opacity:.8}
-.tab:focus-visible,.btn:focus-visible,.jump:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
-.js .panel:not(.on){display:none}
-</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M3.5 12h17a8.5 8.5 0 0 1-17 0Z"/><path d="M9 3.5l2 7M16 3.5l-2.5 7"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+    <symbol id="i-fun" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z"/></symbol>
+    <symbol id="i-sight" viewBox="0 0 24 24"><path d="M3.5 8.5h3.2l1.8-2.5h7l1.8 2.5h3.2v11h-17Z"/><circle cx="12" cy="13.5" r="3.3"/></symbol>
+    <symbol id="i-stay" viewBox="0 0 24 24"><path d="M3 19V6.5M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-6.5v5"/><circle cx="7.2" cy="11.3" r="1.7"/></symbol>
+    <symbol id="i-grab" viewBox="0 0 24 24"><path d="M3.5 13.5l2-6h13l2 6v4.5h-17Z"/><path d="M3.5 13.5h17M6 18v2M18 18v2"/><circle cx="7.5" cy="16" r=".6"/><circle cx="16.5" cy="16" r=".6"/></symbol>
+    <symbol id="i-lrt" viewBox="0 0 24 24"><rect x="5.5" y="3" width="13" height="15" rx="3"/><path d="M5.5 10.5h13M9 21l1.5-3M15 21l-1.5-3"/><circle cx="9" cy="14.3" r=".6"/><circle cx="15" cy="14.3" r=".6"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><path d="M3 15.5h15a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3Z"/><path d="M3 11h18M7 15.5l-2 3.5M17 15.5l2 3.5"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l2.5-6.5 2.8 2.7V21M8 12.5l2.5-4 3.5 1.8 3 2.2M11.5 14.5l.7-5.8"/></symbol>
+    <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0Z"/><path d="M12 12v6a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20Z"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4Z"/><path d="M14.5 7v10" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v6H4V6h6"/></symbol>
+    <symbol id="i-shoe" viewBox="0 0 24 24"><path d="M3 17.5V10l4-1 3 3.5 8.5 2a2.5 2.5 0 0 1 2.5 2.5v.5Z"/><path d="M3 17.5h18M8.5 11l1-1M10.5 13l1-1"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2.5 13.5l19-8-5.5 15-4-6Z"/><path d="M12 14.5l9.5-9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="17.5" r=".8"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3.5 7.5h14a3 3 0 0 1 3 3v8h-17Z"/><path d="M3.5 7.5l11-3.5v3.5"/><circle cx="16.5" cy="13.5" r=".8"/></symbol>
+  </defs>
+</svg>
 
-<header class="hero"><div class="top">
-  <p class="kicker">Sat 19 to Wed 23 Dec 2026</p>
-  <h1>Kuala Lumpur, 5 days</h1>
-  <p>2 adults, 3 teens (17, 17, 15). Base: ViiA Residences, KL Eco City.</p>
-</div></header>
-
-<nav class="tabs" aria-label="Itinerary days">
-  <div class="tabs-in" role="tablist">
-    <button class="tab" role="tab" data-t="plan" aria-selected="true"><b>Plan</b><small>Overview</small></button>
-    <button class="tab" role="tab" data-t="day-1" aria-selected="false"><b>Day 1</b><small>Sat 19</small></button>
-    <button class="tab" role="tab" data-t="day-2" aria-selected="false"><b>Day 2</b><small>Sun 20</small></button>
-    <button class="tab" role="tab" data-t="day-3" aria-selected="false"><b>Day 3</b><small>Mon 21</small></button>
-    <button class="tab" role="tab" data-t="day-4" aria-selected="false"><b>Day 4</b><small>Tue 22</small></button>
-    <button class="tab" role="tab" data-t="day-5" aria-selected="false"><b>Day 5</b><small>Wed 23</small></button>
-    <button class="tab" role="tab" data-t="budget" aria-selected="false"><b>Budget</b><small>Group of 5</small></button>
+<header class="hero">
+  <div class="hero-copy">
+    <p class="hero-status" id="status">Kuala Lumpur, December 2026</p>
+    <h1>Kuala<br>Lumpur</h1>
+    <p class="hero-dates">Sat 19 to Wed 23 December</p>
+    <p class="hero-party">Family of five, staying at ViiA Residences</p>
   </div>
+  <svg class="skyline" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="318" cy="52" r="26" fill="#f8dd8f"/>
+    <circle cx="318" cy="52" r="38" fill="#f8dd8f" opacity=".25"/>
+    <g fill="#ffffff" opacity=".9">
+      <path d="M38 42h42a9 9 0 0 0-14-9 12 12 0 0 0-22 3 7 7 0 0 0-6 6Z"/>
+      <path d="M236 28h34a7 7 0 0 0-11-7 9 9 0 0 0-17 2 5 5 0 0 0-6 5Z"/>
+      <path d="M340 86h40a8 8 0 0 0-13-8 11 11 0 0 0-21 3 6 6 0 0 0-6 5Z"/>
+    </g>
+    <path fill="#e3eef9" d="M0 160V112h14v-10h16v14h10V96h18v20h12v-8h16v52Zm118 0v-46h14V90h20v70Zm118 0V98h18v-8h22v12h12v-6h20v18h14V88h20v18h14v12h16v8h12v34Z"/>
+    <g fill="#b9d4ee">
+      <path d="M88 160V64h-1.5a1.5 1.5 0 0 1 0-3h1.5v-4h4v4h1.5a1.5 1.5 0 0 1 0 3H92v96Z"/>
+      <ellipse cx="90" cy="54" rx="11" ry="6.5"/>
+      <rect x="86" y="44" width="8" height="5" rx="1.5"/>
+      <rect x="89.2" y="14" width="1.6" height="31"/>
+    </g>
+    <g fill="#9ec0e4">
+      <path d="M161 160V74h2v-9h2v-8h2v-7h2v-6h2v-6h1V12h1v26h1v6h2v6h2v7h2v8h2v9h2v86Z"/>
+      <path d="M201 160V74h2v-9h2v-8h2v-7h2v-6h2v-6h1V12h1v26h1v6h2v6h2v7h2v8h2v9h2v86Z"/>
+      <rect x="181" y="96" width="22" height="4" rx="1"/>
+      <path d="M183 100l6 12h-2l-6-12ZM201 100l-6 12h2l6-12Z"/>
+    </g>
+    <g fill="#ffffff" opacity=".5">
+      <rect x="166" y="80" width="1.6" height="70"/><rect x="171" y="70" width="1.6" height="80"/><rect x="176" y="80" width="1.6" height="70"/>
+      <rect x="206" y="80" width="1.6" height="70"/><rect x="211" y="70" width="1.6" height="80"/><rect x="216" y="80" width="1.6" height="70"/>
+    </g>
+    <g fill="#7fa8d3">
+      <path d="M0 160v-30h26v-6l8-6 8 6v6h22v-8l10-7 10 7v8h20v30Z"/>
+      <path d="M248 160v-32h20v-6l9-6 9 6v6h22v-4l8-6 8 6v4h22v-6l9-7 9 7v6h20v32Z"/>
+    </g>
+    <g fill="#fbf6ea">
+      <path d="M8 160v-14a4 4 0 0 1 8 0v14ZM34 140v-6a3 3 0 0 1 6 0v6ZM50 160v-14a4 4 0 0 1 8 0v14ZM76 140v-6a3 3 0 0 1 6 0v6ZM92 160v-14a4 4 0 0 1 8 0v14Z"/>
+      <path d="M258 160v-14a4 4 0 0 1 8 0v14ZM283 140v-6a3 3 0 0 1 6 0v6ZM298 160v-14a4 4 0 0 1 8 0v14ZM321 138v-6a3 3 0 0 1 6 0v6ZM338 160v-14a4 4 0 0 1 8 0v14ZM364 138v-6a3 3 0 0 1 6 0v6ZM382 160v-14a4 4 0 0 1 8 0v14Z"/>
+    </g>
+    <g fill="none" stroke="#6b97c4" stroke-width="2.4" stroke-linecap="round">
+      <path d="M128 160c1-12 0-22-3-32"/>
+      <path d="M232 160c-1-14 1-26 5-36"/>
+    </g>
+    <g fill="#6b97c4">
+      <path d="M125 128c-8-4-16-3-21 2 7-1 13 0 21-2Zm0 0c7-6 15-7 21-4-7 0-14 1-21 4Zm0 0c-3-7-10-11-17-10 6 2 12 6 17 10Zm0 0c4-7 11-10 17-9-6 2-12 5-17 9Z"/>
+      <path d="M237 124c-8-4-16-3-21 2 7-1 13 0 21-2Zm0 0c7-6 15-7 21-4-7 0-14 1-21 4Zm0 0c-3-7-10-11-17-10 6 2 12 6 17 10Zm0 0c4-7 11-10 17-9-6 2-12 5-17 9Z"/>
+    </g>
+  </svg>
+</header>
+
+<nav class="strip" id="strip" aria-label="Trip sections">
+  <div class="strip-in" id="tabs" role="tablist"></div>
 </nav>
 
-<main>
+<main id="view" tabindex="-1"></main>
 
-<style>
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
-.card h2{margin:0 0 8px;font:700 19px/1.2 var(--display)}
-.card p{margin:0 0 8px}
-.card p:last-child{margin-bottom:0}
-.jumps{display:grid;gap:10px;margin:0 0 14px}
-.jump{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer}
-.jump .n{flex:0 0 auto;width:44px;text-align:center;line-height:1.15}
-.jump .n b{display:block;font:700 20px/1 var(--display);color:var(--accent)}
-.jump .n small{font-size:12px;color:var(--muted)}
-.jump .t{min-width:0}
-.jump .t b{display:block;font-size:15px}
-.jump .t span{display:block;color:var(--muted);font-size:14px}
-.check{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.check li:last-child label{border-bottom:0}
-.check input{flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent)}
-.check input:checked + span{color:var(--muted);text-decoration:line-through}
-.check small{display:block;color:var(--muted);font-size:14px;text-decoration:none}
-.facts{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.facts li{padding-left:16px;position:relative}
-.facts li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
-</style>
+<footer class="foot">
+  <p>Saved on this phone after the first visit, so it opens with no signal. Map, WhatsApp and booking links need data.</p>
+</footer>
 
-<section class="panel on" id="p-plan" role="tabpanel" aria-label="Plan">
-  <div class="jumps">
-    <button class="jump" data-go="day-1"><span class="n"><b>1</b><small>Sat 19</small></span><span class="t"><b>Arrival, Mid Valley, Heritage Pizza</b><span>KL Eco City, Mid Valley, Chow Kit</span></span></button>
-    <button class="jump" data-go="day-2"><span class="n"><b>2</b><small>Sun 20</small></span><span class="t"><b>Times Square, Pavilion, Peking duck</b><span>Bukit Bintang</span></span></button>
-    <button class="jump" data-go="day-3"><span class="n"><b>3</b><small>Mon 21</small></span><span class="t"><b>Foo Hing dim sum, Sunway Pyramid</b><span>Subang Jaya and Sunway</span></span></button>
-    <button class="jump" data-go="day-4"><span class="n"><b>4</b><small>Tue 22</small></span><span class="t"><b>Petaling Street, REXKL, Central Market</b><span>Chinatown</span></span></button>
-    <button class="jump" data-go="day-5"><span class="n"><b>5</b><small>Wed 23</small></span><span class="t"><b>Skyline Luge, char siew, departure</b><span>Rawang, Pudu, KL Eco City</span></span></button>
-  </div>
-
-  <div class="card">
-    <h2>Using this offline</h2>
-    <p>This file works with no signal once it is saved on your phone. Times, prices and tips are all inside it. Map, WhatsApp and booking buttons need data or Wi-Fi, so the place names are written out on every card.</p>
-  </div>
-
-  <div class="card">
-    <h2>Book before you fly</h2>
-    <ul class="check">
-      <li><label><input type="checkbox" id="ck-pizza"><span>Heritage Pizza table for 5, Sat 19 Dec<small>WhatsApp +60 16-921 3798. Saturday tables and dough batches sell out early.</small></span></label></li>
-      <li><label><input type="checkbox" id="ck-luge"><span>Skyline Luge "Joy of Luge" 4-ride bundle x5, Wed 23 Dec<small>About RM92 per person. Closed-toe shoes required.</small></span></label></li>
-      <li><label><input type="checkbox" id="ck-coaster"><span>Berjaya Times Square Theme Park (optional), Sun 20 Dec<small>About RM65 to RM75 per person. Decide on the day if you prefer.</small></span></label></li>
-      <li><label><input type="checkbox" id="ck-grab"><span>Grab app ready, set to GrabCar Plus (6-seater)<small>Most road transfers need the larger car for 5.</small></span></label></li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>Getting around</h2>
-    <ul class="facts">
-      <li>Road transfers: GrabCar Plus (6-seater) from ViiA Residences.</li>
-      <li>Rail: Abdullah Hukum LRT station is a short walk from ViiA (Kelana Jaya Line).</li>
-      <li>Airport: KLIA Ekspres to KL Sentral, then 1 LRT stop to Abdullah Hukum, or a 6-seater Grab.</li>
-      <li>Stay: ViiA Residences, KL Eco City. In Sat 19 Dec 10:20 AM, check-in 3:00 PM. Out Wed 23 Dec, flight 6:30 PM.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>Rain backup</h2>
-    <p>If Wednesday morning shows heavy rain, swap Day 3 and Day 5. You spend departure morning indoors at Sunway Pyramid and do the luge on Monday.</p>
-  </div>
-</section>
-
-<style>
-.dayhead{margin:0 0 14px}
-.dayhead h2{margin:0 0 6px;font:700 24px/1.15 var(--display);text-wrap:balance}
-.dayhead .meta{display:flex;flex-wrap:wrap;gap:6px 8px}
-.pill{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--muted)}
-.pill.spend{color:var(--accent);border-color:var(--accent);font-weight:700}
-.tl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.stop{box-shadow:0 1px 0 var(--line);display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 12px}
-.when{font-size:13px;line-height:1.3;color:var(--muted);border-right:2px solid var(--accent);padding-right:10px;text-align:right}
-.when b{display:block;font-size:15px;color:var(--ink);white-space:nowrap}
-.when{white-space:nowrap}
-.when i{display:block;font-style:normal;margin:1px 0}
-.what h3{margin:0 0 4px;font:700 17px/1.25 var(--display);text-wrap:balance}
-.what p{margin:0 0 8px;font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
-.tag{border-radius:8px;padding:2px 8px;font-size:12.5px;font-weight:500;border:1px solid var(--line);color:var(--muted)}
-.tag.go{color:var(--accent);border-color:var(--accent)}
-.tag.warn{background:var(--warm-bg);border-color:transparent;color:var(--warm);font-weight:700}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--accent);color:var(--accent);background:transparent;font:500 14px/1 var(--body);text-decoration:none}
-.btn.fill{background:var(--accent);color:var(--on-accent)}
-.note{background:var(--warm-bg);color:var(--warm);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:15px}
-.note b{font-weight:700}
-.num{margin:6px 0 0;font-size:14px;color:var(--muted)}
-</style>
-
-<!-- DAY 1 -->
-<section class="panel" id="p-day-1" role="tabpanel" aria-label="Day 1">
-  <div class="dayhead">
-    <h2>Day 1, Sat 19 Dec: Arrival, Mid Valley and Heritage Pizza</h2>
-    <div class="meta"><span class="pill">KL Eco City, Mid Valley, Chow Kit</span><span class="pill spend">RM90 to RM145 pp</span></div>
-  </div>
-  <p class="note"><b>Weather:</b> Saturday afternoon thunderstorms are likely, so the day stays indoors.</p>
-  <ol class="tl">
-    <li class="stop"><div class="when"><b>10:20 AM</b><i>to</i>12:15 PM</div><div class="what">
-      <h3>Arrive in KL and drop bags at ViiA Residences</h3>
-      <p>Leave luggage with the concierge until 3:00 PM check-in, then walk the covered link bridge to The Gardens Mall and Mid Valley Megamall.</p>
-      <div class="tags"><span class="tag go">6-seater Grab</span><span class="tag go">KLIA Ekspres, KL Sentral, 1 LRT stop</span><span class="tag">Check-in 3:00 PM</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=ViiA+Residences+KL+Eco+City">Open in Maps</a></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>12:15 PM</b><i>to</i>5:30 PM</div><div class="what">
-      <h3>Lunch and teen streetwear shopping</h3>
-      <p>Lunch at Oriental Kopi or Verrona Hills, then JD Sports, Crossover, Foot Locker and Uniqlo. Open 10:00 AM to 10:00 PM, free entry.</p>
-      <div class="tags"><span class="tag">Indoors, rain-safe</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Mid+Valley+Megamall+Kuala+Lumpur">Open in Maps</a></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>5:45 PM</b><i>to</i>6:30 PM</div><div class="what">
-      <h3>Travel to Chow Kit</h3>
-      <p>Freshen up at ViiA Residences, then take a 6-seater Grab to Jalan Doraisamy. Allow 20 to 30 minutes in Saturday traffic.</p>
-      <div class="tags"><span class="tag go">6-seater Grab</span></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>6:30 PM</b><i>to</i>8:30 PM</div><div class="what">
-      <h3>Dinner at Heritage Pizza KL</h3>
-      <p>Book for 5 by WhatsApp. Saturday tables and cold-fermented dough batches sell out early. Non-halal, about RM45 to RM75 per person.</p>
-      <div class="tags"><span class="tag warn">Book ahead</span><span class="tag">Non-halal</span></div>
-      <div class="acts"><a class="btn fill" target="_blank" rel="noopener" href="https://wa.me/60169213798">WhatsApp to book</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Heritage+Pizza+KL+Jalan+Doraisamy">Open in Maps</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/HeritagePizzaKL/">Facebook page</a></div>
-      <p class="num">WhatsApp number: +60 16-921 3798</p>
-    </div></li>
-  </ol>
-</section>
-
-<!-- DAY 2 -->
-<section class="panel" id="p-day-2" role="tabpanel" aria-label="Day 2">
-  <div class="dayhead">
-    <h2>Day 2, Sun 20 Dec: Bukit Bintang loop</h2>
-    <div class="meta"><span class="pill">Berjaya Times Square and Pavilion KL</span><span class="pill spend">RM145 to RM205 pp</span></div>
-  </div>
-  <ol class="tl">
-    <li class="stop"><div class="when"><b>10:30 AM</b><i>to</i>11:00 AM</div><div class="what">
-      <h3>Travel to Bukit Bintang</h3>
-      <p>6-seater Grab from ViiA Residences to Berjaya Times Square, 20 to 25 minutes.</p>
-      <div class="tags"><span class="tag go">6-seater Grab</span></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>11:00 AM</b><i>to</i>2:30 PM</div><div class="what">
-      <h3>Berjaya Times Square and lunch</h3>
-      <p>The teens can ride the indoor roller coaster at the Theme Park (Level 5, about RM65 to RM75), try bowling or pool, or browse indie fashion on the upper floors. Lunch inside the mall. Open 10:00 AM to 10:00 PM.</p>
-      <div class="tags"><span class="tag">Theme Park optional</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Berjaya+Times+Square+Kuala+Lumpur">Open in Maps</a></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>2:30 PM</b><i>to</i>5:45 PM</div><div class="what">
-      <h3>Walk to Pavilion Kuala Lumpur</h3>
-      <p>About 10 minutes on foot via the street or covered walkways. Browse Tokyo Street (Level 6), Pop Mart, Bape and the Christmas displays. Open 10:00 AM to 10:00 PM, free entry.</p>
-      <div class="tags"><span class="tag">10 min walk</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Pavilion+Kuala+Lumpur">Open in Maps</a></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>5:45 PM</b><i>to</i>7:30 PM</div><div class="what">
-      <h3>Early dinner at Dragon-i Peking Duck</h3>
-      <p>Pavilion KL, Level 1. Arriving just before 6:00 PM beats the Sunday queue for 5. Order a whole Peking Duck set (about RM89) plus xiao long bao and la mian. About RM45 to RM70 per person.</p>
-      <div class="tags"><span class="tag warn">Arrive before 6:00 PM</span><span class="tag">Non-halal</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Dragon-i+Peking+Duck+Pavilion+Kuala+Lumpur">Open in Maps</a><a class="btn" target="_blank" rel="noopener" href="https://www.pavilion-kl.com/store/dragon-i-peking-duck/">Restaurant page</a></div>
-    </div></li>
-  </ol>
-</section>
-
-<!-- DAY 3 -->
-<section class="panel" id="p-day-3" role="tabpanel" aria-label="Day 3">
-  <div class="dayhead">
-    <h2>Day 3, Mon 21 Dec: Foo Hing dim sum and Sunway Pyramid</h2>
-    <div class="meta"><span class="pill">Subang Jaya and Sunway</span><span class="pill spend">RM75 to RM125 pp</span></div>
-  </div>
-  <ol class="tl">
-    <li class="stop"><div class="when"><b>8:00 AM</b><i>to</i>8:30 AM</div><div class="what">
-      <h3>Travel to Subang Jaya</h3>
-      <p>6-seater Grab from ViiA Residences to Taipan USJ, 20 to 25 minutes.</p>
-      <div class="tags"><span class="tag go">6-seater Grab</span></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>8:30 AM</b><i>to</i>9:45 AM</div><div class="what">
-      <h3>Breakfast at Foo Hing Dim Sum</h3>
-      <p>Taipan USJ. Arriving around 8:30 AM on a Monday avoids weekend queues and the 40-minute dine-in limit for 5. Order the baked Portuguese egg tarts, siew mai, har gao and prawn cheong fun. About RM25 to RM40 per person.</p>
-      <div class="tags"><span class="tag warn">40 min dine-in limit</span><span class="tag">Non-halal</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Foo+Hing+Dim+Sum+Taipan+USJ">Open in Maps</a><a class="btn" target="_blank" rel="noopener" href="https://foohingdimsum.com.my/">Website</a></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>9:45 AM</b><i>to</i>10:05 AM</div><div class="what">
-      <h3>Travel to Sunway Pyramid</h3>
-      <p>10 to 15 minutes by Grab, or LRT from Taipan to USJ 7 and then the BRT Sunway Line. Aim to arrive as the mall opens at 10:00 AM.</p>
-      <div class="tags"><span class="tag go">Grab</span><span class="tag go">LRT + BRT</span></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>10:05 AM</b><i>to</i>5:00 PM</div><div class="what">
-      <h3>Sunway Pyramid, luggage-free</h3>
-      <p>Sunway Pyramid Ice skating rink, archery, drift karting and streetwear stores, with plenty of lunch and bubble tea stops. Head back to ViiA Residences afterwards. Open 10:00 AM to 10:00 PM, free entry.</p>
-      <div class="tags"><span class="tag">Indoors, rain-safe</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Sunway+Pyramid+Mall">Open in Maps</a></div>
-    </div></li>
-  </ol>
-</section>
-
-<!-- DAY 4 -->
-<section class="panel" id="p-day-4" role="tabpanel" aria-label="Day 4">
-  <div class="dayhead">
-    <h2>Day 4, Tue 22 Dec: Chinatown food and indie culture</h2>
-    <div class="meta"><span class="pill">Chinatown</span><span class="pill spend">RM55 to RM95 pp</span></div>
-  </div>
-  <ol class="tl">
-    <li class="stop"><div class="when"><b>9:00 AM</b><i>to</i>9:20 AM</div><div class="what">
-      <h3>Ride the LRT to Chinatown</h3>
-      <p>Walk from ViiA Residences to Abdullah Hukum LRT Station. Take the Kelana Jaya Line 3 stops to Pasar Seni, under 10 minutes, about RM2 per person.</p>
-      <div class="tags"><span class="tag go">LRT Kelana Jaya Line</span><span class="tag">3 stops</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Abdullah+Hukum+LRT+Station">Open in Maps</a></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>9:20 AM</b><i>to</i>11:30 AM</div><div class="what">
-      <h3>Petaling Street breakfast and stroll</h3>
-      <p>Kaya toast, half-boiled eggs and nasi lemak at Ho Kow Hainam Kopitiam (closed Mondays, so Tuesday works), or wantan mee at Koon Kee. Add muah chee and apam balik from the stalls. About RM15 to RM30 per person.</p>
-      <div class="tags"><span class="tag">Ho Kow closed Mondays</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Ho+Kow+Hainam+Kopitiam+Kuala+Lumpur">Ho Kow</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Koon+Kee+Wantan+Mee+Petaling+Street">Koon Kee</a></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>11:30 AM</b><i>to</i>1:30 PM</div><div class="what">
-      <h3>REXKL on Jalan Sultan</h3>
-      <p>4 minutes on foot. Browse the maze-like BookXcess bookstore, indie shops and the retro cinema space. On Tuesday all food hall vendors are open after Monday rest days. Free entry.</p>
-      <div class="tags"><span class="tag">4 min walk</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=REXKL+Jalan+Sultan+Kuala+Lumpur">Open in Maps</a></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>1:30 PM</b><i>to</i>4:00 PM</div><div class="what">
-      <h3>Central Market and Kwai Chai Hong</h3>
-      <p>6 minutes on foot to Central Market for air-conditioned craft and batik shopping (open 10:00 AM to 10:00 PM, free entry). Then photos at the restored Kwai Chai Hong murals, and the LRT back to Abdullah Hukum.</p>
-      <div class="tags"><span class="tag">6 min walk</span><span class="tag go">LRT back</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Central+Market+Kuala+Lumpur">Central Market</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Kwai+Chai+Hong+Kuala+Lumpur">Kwai Chai Hong</a></div>
-    </div></li>
-  </ol>
-</section>
-
-<!-- DAY 5 -->
-<section class="panel" id="p-day-5" role="tabpanel" aria-label="Day 5">
-  <div class="dayhead">
-    <h2>Day 5, Wed 23 Dec: Skyline Luge, roast lunch and departure</h2>
-    <div class="meta"><span class="pill">Rawang, Pudu, KL Eco City</span><span class="pill spend">RM135 to RM165 pp</span></div>
-  </div>
-  <p class="note"><b>Rain backup:</b> if Wednesday morning shows heavy rain, swap Day 3 and Day 5.</p>
-  <ol class="tl">
-    <li class="stop"><div class="when"><b>8:45 AM</b><i>to</i>9:15 AM</div><div class="what">
-      <h3>Pack and store luggage at ViiA</h3>
-      <p>Check out early and leave your suitcases with the ViiA Residences concierge so you travel light this morning.</p>
-      <div class="tags"><span class="tag">Luggage with concierge</span></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>9:15 AM</b><i>to</i>10:00 AM</div><div class="what">
-      <h3>Travel to Rawang</h3>
-      <p>6-seater Grab to Gamuda Luge Gardens, 40 to 45 minutes. Arrive right at opening.</p>
-      <div class="tags"><span class="tag go">6-seater Grab</span></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>10:00 AM</b><i>to</i>12:15 PM</div><div class="what">
-      <h3>Skyline Luge Kuala Lumpur</h3>
-      <p>Book the Joy of Luge 4-ride bundle online, about RM92 per person. Closed-toe shoes are required. Hyfly Zipline is closed for maintenance.</p>
-      <div class="tags"><span class="tag warn">Book online</span><span class="tag warn">Closed-toe shoes</span></div>
-      <div class="acts"><a class="btn fill" target="_blank" rel="noopener" href="https://kualalumpur.skylineluge.com/">Book tickets</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Skyline+Luge+Kuala+Lumpur+Gamuda+Luge+Gardens+Rawang">Open in Maps</a></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>12:15 PM</b><i>to</i>1:00 PM</div><div class="what">
-      <h3>Drive south to Pudu Ulu</h3>
-      <p>6-seater Grab straight to Restoran Char Siew Yoong, 40 to 45 minutes.</p>
-      <div class="tags"><span class="tag go">6-seater Grab</span></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>1:00 PM</b><i>to</i>2:15 PM</div><div class="what">
-      <h3>Lunch at Restoran Char Siew Yoong</h3>
-      <p>Arrive by 1:00 PM, before the caramelized char siew and crispy siew yoke sell out. Open 10:30 AM to 4:30 PM. About RM20 to RM35 per person.</p>
-      <div class="tags"><span class="tag warn">Arrive by 1:00 PM</span><span class="tag">Non-halal</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Restoran+Char+Siew+Yoong+Pudu+Ulu">Open in Maps</a></div>
-    </div></li>
-    <li class="stop"><div class="when"><b>2:15 PM</b><i>to</i>3:30 PM</div><div class="what">
-      <h3>Pick up bags and head to the airport</h3>
-      <p>20-minute Grab back to ViiA Residences to collect luggage. Leave by 3:30 to 3:45 PM: 45 to 60 minutes to KLIA or KLIA2, or 10 minutes to KL Sentral for the KLIA Ekspres. That leaves plenty of buffer for the 6:30 PM departure.</p>
-      <div class="tags"><span class="tag warn">Leave by 3:45 PM latest</span><span class="tag go">Grab or KLIA Ekspres</span></div>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=ViiA+Residences+KL+Eco+City">ViiA in Maps</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=KL+Sentral+KLIA+Ekspres">KL Sentral</a></div>
-    </div></li>
-  </ol>
-</section>
-
-<style>
-.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.tbl th,.tbl td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
-.tbl th{font-weight:500;color:var(--muted);font-size:13px}
-.tbl td:last-child,.tbl th:last-child{text-align:right}
-.tbl tr:last-child td{border-bottom:0}
-.tbl .sub{display:block;color:var(--muted);font-size:13px}
-.total{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-top:12px;margin-top:4px;border-top:2px solid var(--accent);font-variant-numeric:tabular-nums}
-.total b{font:700 22px/1.2 var(--display);text-align:right}
-.total span{font-weight:700}
-.fine{color:var(--muted);font-size:14px}
-</style>
-
-<section class="panel" id="p-budget" role="tabpanel" aria-label="Budget">
-  <div class="card">
-    <h2>Group total, 5 travelers</h2>
-    <p class="fine">Excludes hotel, flights and airport transfers.</p>
-    <table class="tbl">
-      <thead><tr><th>Category</th><th>Estimate</th></tr></thead>
-      <tbody>
-        <tr><td>Food and dining<span class="sub">about RM280 to RM440 pp</span></td><td>RM1,400 to RM2,200</td></tr>
-        <tr><td>Activities and tickets<span class="sub">Skyline Luge bundles, optional Theme Park</span></td><td>RM780 to RM900</td></tr>
-        <tr><td>Local transport<span class="sub">6-seater Grabs and LRT, about RM80 to RM125 pp</span></td><td>RM400 to RM620</td></tr>
-      </tbody>
-    </table>
-    <div class="total"><span>5-day total</span><b>RM2,580 to RM3,720<small style="display:block;font:400 13px var(--body);color:var(--muted)">RM515 to RM745 per person</small></b></div>
-  </div>
-  <div class="card">
-    <h2>Spend per person, by day</h2>
-    <table class="tbl">
-      <tbody>
-        <tr><td>Day 1, Sat 19</td><td>RM90 to RM145</td></tr>
-        <tr><td>Day 2, Sun 20<span class="sub">includes optional Theme Park</span></td><td>RM145 to RM205</td></tr>
-        <tr><td>Day 3, Mon 21</td><td>RM75 to RM125</td></tr>
-        <tr><td>Day 4, Tue 22</td><td>RM55 to RM95</td></tr>
-        <tr><td>Day 5, Wed 23</td><td>RM135 to RM165</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-</main>
-
-<script>
-(function(){
-  var ids=['plan','day-1','day-2','day-3','day-4','day-5','budget'];
-  var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  var KEY='kl-trip-tab',CK='kl-trip-checks';
-  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
-  function show(id,fromHash){
-    if(ids.indexOf(id)<0)id='plan';
-    ids.forEach(function(i){var p=document.getElementById('p-'+i);if(p)p.classList.toggle('on',i===id)});
-    tabs.forEach(function(t){
-      var on=t.getAttribute('data-t')===id;
-      t.setAttribute('aria-selected',on?'true':'false');
-      if(on&&t.scrollIntoView)t.scrollIntoView({inline:'center',block:'nearest'});
-    });
-    store(KEY,id);
-    if(!fromHash&&location.hash!=='#'+id)location.hash=id;
-    window.scrollTo(0,0);
-  }
-  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('data-t'))})});
-  [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){show(b.getAttribute('data-go'))})});
-  window.addEventListener('hashchange',function(){show(location.hash.slice(1),true)});
-
-  var start=location.hash.slice(1);
-  if(ids.indexOf(start)<0){
-    var d=new Date();
-    if(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=19&&d.getDate()<=23)start='day-'+(d.getDate()-18);
-    else start=load(KEY)||'plan';
-  }
-  show(start,true);
-
-  var boxes=[].slice.call(document.querySelectorAll('.check input'));
-  var saved={};try{saved=JSON.parse(load(CK)||'{}')}catch(e){}
-  boxes.forEach(function(b){
-    if(saved[b.id])b.checked=true;
-    b.addEventListener('change',function(){
-      var o={};boxes.forEach(function(x){if(x.checked)o[x.id]=1});store(CK,JSON.stringify(o));
-    });
-  });
-})();
-</script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
