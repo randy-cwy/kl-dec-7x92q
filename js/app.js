@@ -39,15 +39,31 @@
   }
   function nowMins() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
 
+  // ---------- running late (this phone only, resets at midnight) ----------
+  var KEY_LATE = "kl-trip-late";
+  function isoToday() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() < 9 ? "0" : "") + (d.getMonth() + 1) + "-" + (d.getDate() < 10 ? "0" : "") + d.getDate(); }
+  function lateMins(date) {
+    try { var l = JSON.parse(load(KEY_LATE)); return l && l.date === date && date === isoToday() ? l.mins : 0; } catch (e) { return 0; }
+  }
+  function sh(d, hhmm) {
+    var m = hhmm ? lateMins(d.date) : 0; if (!m) return hhmm;
+    var t = mins(hhmm) + m, h = Math.floor(t / 60) % 24, mm = t % 60;
+    return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
+  }
+  window.KLLATE = { mins: lateMins };
+
   // ---------- hero status ----------
-  (function () {
+  function updateStatus() {
     var s = day(T.start), e = day(T.end), di = todayIndex(), n = Math.round((s - today) / 864e5), txt;
     if (di >= 0) txt = "Day " + (di + 1) + " of " + T.days.length + ", enjoy";
     else if (today > e) txt = "Trip complete. Welcome home";
     else if (n === 1) txt = "Starts tomorrow";
     else txt = "Starts in " + n + " days";
+    var lm = di >= 0 ? lateMins(T.days[di].date) : 0;
+    if (lm) txt = "Day " + (di + 1) + ", running " + lm + " min late";
     statusEl.textContent = txt;
-  })();
+  }
+  updateStatus();
 
   // ---------- tabs ----------
   var ids = ["plan"].concat(T.days.map(function (d) { return d.id; })).concat(["budget"]);
@@ -69,8 +85,8 @@
     var n = nowMins(), cur = -1, next = -1;
     d.items.forEach(function (it, i) {
       if (it.type !== "stop") return;
-      if (n >= mins(it.start) && n < mins(it.end)) cur = i;
-      else if (next < 0 && mins(it.start) > n) next = i;
+      if (n >= mins(sh(d, it.start)) && n < mins(sh(d, it.end))) cur = i;
+      else if (next < 0 && mins(sh(d, it.start)) > n) next = i;
     });
     return { n: n, cur: cur, next: next };
   }
@@ -78,14 +94,14 @@
   function nowCard(d, st) {
     if (!st) return "";
     if (st.cur >= 0) {
-      var it = d.items[st.cur], a = mins(it.start), b = mins(it.end), pct = Math.max(2, Math.min(100, (st.n - a) / (b - a) * 100));
-      return '<a class="now" href="#stop-' + st.cur + '"><span class="lbl">Now</span><h3>' + esc(it.title) + "</h3><p>Until " + fmt(it.end) +
-        (st.next >= 0 ? ". Next: " + esc(d.items[st.next].title) + " at " + fmt(d.items[st.next].start) : "") +
+      var it = d.items[st.cur], a = mins(sh(d, it.start)), b = mins(sh(d, it.end)), pct = Math.max(2, Math.min(100, (st.n - a) / (b - a) * 100));
+      return '<a class="now" href="#stop-' + st.cur + '"><span class="lbl">Now</span><h3>' + esc(it.title) + "</h3><p>Until " + fmt(sh(d, it.end)) +
+        (st.next >= 0 ? ". Next: " + esc(d.items[st.next].title) + " at " + fmt(sh(d, d.items[st.next].start)) : "") +
         '</p><div class="bar"><i style="width:' + pct.toFixed(0) + '%"></i></div></a>';
     }
     if (st.next >= 0) {
-      var nx = d.items[st.next], wait = mins(nx.start) - st.n;
-      return '<a class="now" href="#stop-' + st.next + '"><span class="lbl">Next, in ' + (wait >= 60 ? Math.floor(wait / 60) + " hr " : "") + (wait % 60) + " min</span><h3>" + esc(nx.title) + "</h3><p>" + fmt(nx.start) + " to " + fmt(nx.end) + "</p></a>";
+      var nx = d.items[st.next], wait = mins(sh(d, nx.start)) - st.n;
+      return '<a class="now" href="#stop-' + st.next + '"><span class="lbl">Next, in ' + (wait >= 60 ? Math.floor(wait / 60) + " hr " : "") + (wait % 60) + " min</span><h3>" + esc(nx.title) + "</h3><p>" + fmt(sh(d, nx.start)) + " to " + fmt(sh(d, nx.end)) + "</p></a>";
     }
     return "";
   }
@@ -96,26 +112,39 @@
     for (var i = 0; i < d.items.length; i++) {
       var it = d.items[i];
       if (it.type !== "move" || it.mode !== "grab" || it.noBook || !it.start) continue;
-      var go = mins(it.start), book = go - 5, left = book - st.n;
+      var go = mins(sh(d, it.start)), book = go - 5, left = book - st.n;
       if (st.n > go + 10) continue;
       if (left > 45) return "";
       var dest = it.to, name = it.to, hint = it.toHint;
       if (!dest) for (var j = i + 1; j < d.items.length; j++) if (d.items[j].type === "stop") { dest = d.items[j].grab; name = d.items[j].title; break; }
       var head = left > 0 ? "Book a GrabCar Plus in " + (left >= 60 ? "1 hr " + (left - 60) + " min" : left + " min") : "Book your GrabCar Plus now";
-      return '<div class="nudge' + (left <= 5 ? " urgent" : "") + '">' + ic("grab") + '<span class="nt"><b>' + head + "</b>For the " + fmt(it.start) + " ride to " + esc(name || "the next stop") + "</span>" +
+      return '<div class="nudge' + (left <= 5 ? " urgent" : "") + '">' + ic("grab") + '<span class="nt"><b>' + head + "</b>For the " + fmt(sh(d, it.start)) + " ride to " + esc(name || "the next stop") + "</span>" +
         (dest ? copyBtn(dest, "Copy address", hint) : "") + "</div>";
     }
     return "";
+  }
+
+  function lateBar(d, st) {
+    if (!st) return "";
+    var last = d.items[d.items.length - 1], endM = mins(sh(d, last.end || last.start));
+    if (st.n > endM + 30) return "";
+    var m = lateMins(d.date);
+    var opts = [0, 15, 30, 60].map(function (v) {
+      return '<button type="button" class="chipbtn" data-late="' + v + '" aria-pressed="' + (v === m) + '">' + (v ? "+" + v + " min" : "On time") + "</button>";
+    }).join("");
+    return '<div class="late' + (m ? " on" : "") + '"><p>' + ic("clock") + "<span>" + (m ? "<b>Running " + m + " min late.</b> Today's remaining times are shifted." : "<b>Running late?</b> Shift the rest of today.") + '</span></p><div class="late-opts" role="group" aria-label="Shift today\'s plan">' + opts + "</div></div>";
   }
 
   function stopHtml(it, i, st, d) {
     var cls = "stop k-" + it.kind;
     if (st) {
       if (i === st.cur) cls += " is-now";
-      else if (mins(it.end) <= st.n) cls += " is-past";
+      else if (mins(sh(d, it.end)) <= st.n) cls += " is-past";
     }
-    var past = st && mins(it.end) <= st.n, rain = it.out && !past ? rainAt(it.at, d.date, it.start) : null;
-    var chips = (rain && rain.p != null ? '<li class="rain' + (rain.p >= 50 ? " wet" : "") + '">' + drop() + rain.p + "% rain at " + fmt(it.start).replace(":00", "") + "</li>" : "") +
+    var past = st && mins(sh(d, it.end)) <= st.n, lm = st && !past ? lateMins(d.date) : 0;
+    var s0 = lm ? sh(d, it.start) : it.start, s1 = lm ? sh(d, it.end) : it.end;
+    var rain = it.out && !past ? rainAt(it.at, d.date, s0) : null;
+    var chips = (rain && rain.p != null ? '<li class="rain' + (rain.p >= 50 ? " wet" : "") + '">' + drop() + rain.p + "% rain at " + fmt(s0).replace(":00", "") + "</li>" : "") +
       (it.flag ? '<li class="flag">' + esc(it.flag) + "</li>" : "") + (it.chips || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
     var tips = it.tips && it.tips.length
       ? '<details class="tips"><summary>' + ic("chevron") + "Tips</summary><ul>" + it.tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></details>"
@@ -125,31 +154,31 @@
       return '<a class="btn' + (l.primary ? " primary" : "") + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + ic(l.icon || (l.map ? "pin" : "link")) + esc(l.label) + "</a>";
     }).join("") + (it.grab ? copyBtn(it.grab) : "");
     return '<li class="' + cls + '" id="stop-' + i + '"><div class="mark">' + ic(it.kind) + '</div><div class="card">' +
-      '<p class="t">' + fmt(it.start) + " to " + fmt(it.end) + "<span>" + dur(it.start, it.end) + "</span></p>" +
+      '<p class="t">' + fmt(s0) + " to " + fmt(s1) + "<span>" + (lm ? '<s class="was">was ' + fmt(it.start) + "</s>" : dur(it.start, it.end)) + "</span></p>" +
       "<h3>" + esc(it.title) + "</h3>" + (it.summary ? '<p class="sum">' + esc(it.summary) + "</p>" : "") +
       (chips ? '<ul class="chips">' + chips + "</ul>" : "") + tips +
       (acts ? '<div class="acts">' + acts + "</div>" : "") + "</div></li>";
   }
 
-  function moveHtml(it, i, d) {
-    var badge = "";
+  function moveHtml(it, i, d, st) {
+    var badge = "", t0 = it.start && st && mins(sh(d, it.start)) + 5 > st.n ? sh(d, it.start) : it.start;
     if (it.mode === "walk") {
       var nx = null; for (var j = i + 1; j < d.items.length; j++) if (d.items[j].type === "stop") { nx = d.items[j]; break; }
-      var r = nx ? rainAt(nx.at, d.date, it.start || nx.start) : null;
+      var r = nx ? rainAt(nx.at, d.date, t0 || sh(d, nx.start)) : null;
       if (r && r.p >= 40) badge = '<span class="mrain">' + drop() + r.p + "% rain</span>";
     }
-    return '<li class="move"><div class="mark">' + ic(it.mode) + "</div><p>" + (it.start ? "<b>" + fmt(it.start) + "</b>" : "") + esc(it.text) + badge + "</p></li>";
+    return '<li class="move"><div class="mark">' + ic(it.mode) + "</div><p>" + (it.start ? "<b>" + fmt(t0) + "</b>" : "") + esc(it.text) + badge + "</p></li>";
   }
 
   function renderDay(idx) {
     var d = T.days[idx], dt = day(d.date), st = nowState(d, idx);
     var notes = (d.notes || []).map(function (n) { return '<div class="note">' + ic(n.icon) + "<span>" + esc(n.text) + "</span></div>"; }).join("");
-    var items = d.items.map(function (it, i) { return it.type === "stop" ? stopHtml(it, i, st, d) : moveHtml(it, i, d); }).join("");
+    var items = d.items.map(function (it, i) { return it.type === "stop" ? stopHtml(it, i, st, d) : moveHtml(it, i, d, st); }).join("");
     var end = idx === T.days.length - 1 ? '<p class="end">' + ic("plane") + "Flight departs " + fmt(T.flightOut) + "</p>" : "";
     return '<div class="view-in"><header class="dayhead"><p class="when">Day ' + (idx + 1) + ", " + WDL[dt.getDay()] + " " + dt.getDate() + " December</p>" +
       "<h2>" + esc(d.title) + '</h2><p class="where">' + ic("pin") + esc(d.area) + "</p>" +
       '<span class="spend">Spend <b>' + rm(d.spend[0]) + " to " + d.spend[1] + "</b> per person</span></header>" +
-      nowCard(d, st) + grabNudge(d, st) + (notes ? '<div class="notes">' + notes + "</div>" : "") +
+      nowCard(d, st) + grabNudge(d, st) + lateBar(d, st) + (notes ? '<div class="notes">' + notes + "</div>" : "") +
       '<ol class="tl">' + items + "</ol>" + end + "</div>";
   }
 
@@ -159,7 +188,7 @@
     var done = T.checklist.filter(function (c) { return saved[c.id]; }).length;
     var tIdx = todayIndex(), started = today >= day(T.start);
     var tst = tIdx >= 0 ? nowState(T.days[tIdx], tIdx) : null;
-    var nowBit = tIdx >= 0 ? nowCard(T.days[tIdx], tst).replace('href="#stop-', 'data-go="' + T.days[tIdx].id + '" href="#' + T.days[tIdx].id + '" data-stop="') + grabNudge(T.days[tIdx], tst) : "";
+    var nowBit = tIdx >= 0 ? nowCard(T.days[tIdx], tst).replace('href="#stop-', 'data-go="' + T.days[tIdx].id + '" href="#' + T.days[tIdx].id + '" data-stop="') + grabNudge(T.days[tIdx], tst) + lateBar(T.days[tIdx], tst) : "";
 
     var days = T.days.map(function (d, i) {
       var dt = day(d.date);
@@ -308,6 +337,15 @@
     var p = e.target.closest("[data-fx]");
     if (p) { fxAmt = p.getAttribute("data-fx"); var i = document.getElementById("fx-in"); i.value = fxAmt; document.getElementById("fx-out").textContent = fxCalc(); return; }
     if (e.target.closest("#fx-swap")) { fxDir = fxDir === "rm" ? "sg" : "rm"; fxAmt = ""; var y = window.scrollY; show("budget", { silent: true, keepScroll: true, fromHash: true }); window.scrollTo(0, y); }
+  });
+  view.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-late]"); if (!b) return;
+    var m = +b.getAttribute("data-late");
+    store(KEY_LATE, JSON.stringify({ date: isoToday(), mins: m }));
+    toast(m ? "Shifted the rest of today by " + m + " min." : "Back on the original times.");
+    updateStatus();
+    var y = window.scrollY; show(current, { silent: true, keepScroll: true, fromHash: true }); window.scrollTo(0, y);
+    document.dispatchEvent(new CustomEvent("late:change"));
   });
   view.addEventListener("input", function (e) {
     if (e.target.id !== "fx-in") return;

@@ -44,13 +44,14 @@
       items.push({ day: d, it: it, i: i, start: klMs(d.date, it.start), end: it.end ? klMs(d.date, it.end) : null });
     });
   });
+  function late(x) { return window.KLLATE ? window.KLLATE.mins(x.day.date) * 60e3 : 0; }
   function nextStop(now) {
     for (var k = 0; k < items.length; k++) {
       var x = items[k];
-      if (x.it.type === "stop" && x.start > now) {
+      if (x.it.type === "stop" && x.start + late(x) > now) {
         var walk = false; // a walk straight before it means you get wet even if it is indoors
         for (var j = x.i - 1; j >= 0 && x.day.items[j].type === "move"; j--) if (x.day.items[j].mode === "walk") walk = true;
-        return { x: x, walk: walk };
+        return { x: x, walk: walk, at: x.start + late(x) };
       }
     }
     return null;
@@ -59,7 +60,7 @@
     var today = klDate(now), best = null;
     items.forEach(function (x) {
       if (x.it.type !== "stop" || x.day.date !== today || !x.it.at) return;
-      if (x.start <= now) best = x.it.at;
+      if (x.start + late(x) <= now) best = x.it.at;
     });
     if (best) return best;
     var d = T.days.filter(function (d) { return d.date === today; })[0];
@@ -101,10 +102,10 @@
 
     var ns = nextStop(now), html = "";
     var nextHr = hourAt(here, now + 3600e3);
-    if (ns && ns.x.it.at && hourAt(ns.x.it.at, ns.x.start)) {
-      var st = ns.x.it, h = hourAt(st.at, ns.x.start), sl = look(h.code, h.day), v = verdict(st, h, ns.walk);
-      var sd = klDate(ns.x.start), when = sd === klDate(now) ? klClock(ns.x.start)
-        : (sd === klDate(now + 864e5) ? "tomorrow " : new Date(ns.x.start).toLocaleDateString("en-US", { weekday: "short", timeZone: "Asia/Kuala_Lumpur" }) + " ") + klClock(ns.x.start);
+    if (ns && ns.x.it.at && hourAt(ns.x.it.at, ns.at)) {
+      var st = ns.x.it, h = hourAt(st.at, ns.at), sl = look(h.code, h.day), v = verdict(st, h, ns.walk);
+      var sd = klDate(ns.at), when = sd === klDate(now) ? klClock(ns.at)
+        : (sd === klDate(now + 864e5) ? "tomorrow " : new Date(ns.at).toLocaleDateString("en-US", { weekday: "short", timeZone: "Asia/Kuala_Lumpur" }) + " ") + klClock(ns.at);
       html = '<span class="wx-loc">Next, ' + when + '</span><span class="wx-stop">' + esc(st.title) + "</span>" +
         '<span class="wx-now">' + icon(sl.i) + "<b>" + Math.round(h.temp) + "°</b></span>" +
         '<span class="wx-rain' + (h.p >= 50 ? " wet" : "") + '">' + icon("w-drop") + (h.p == null ? "-" : h.p) + "% rain</span>" +
@@ -213,6 +214,7 @@
     if (Date.now() - lastFetch > 10 * 60e3) load(true); else if (state) done(false);
   });
   window.addEventListener("online", function () { load(true); });
+  document.addEventListener("late:change", function () { if (state) render(Date.now() - lastFetch > 2 * REFRESH_MS); });
   setInterval(function () { if (document.visibilityState === "visible") load(true); }, REFRESH_MS);
   // Re-pick the next stop every minute without refetching
   setInterval(function () { if (state && document.visibilityState === "visible") render(Date.now() - lastFetch > 2 * REFRESH_MS); }, 60e3);

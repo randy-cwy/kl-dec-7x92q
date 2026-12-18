@@ -279,6 +279,19 @@ main{max-width:560px;margin:0 auto;padding:8px 20px 24px;outline:0}
 .chipbtn:active,.fx-swap:active{transform:scale(.96)}
 .fx-rate{margin:12px 0 0;font-size:12.5px;color:var(--ink-2)}
 
+
+/* Running late */
+.late{margin:-8px 0 22px;padding:12px 14px;border-radius:var(--r-lg);background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.late.on{background:#fff4d6;box-shadow:0 0 0 1px #f0dca2}
+.late p{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px;font-size:14.5px;color:#3a4c6b;line-height:1.4}
+.late p b{color:var(--ink)}
+.late p .ic{width:18px;height:18px;margin-top:1px;color:var(--ink-2)}
+.late-opts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.late-opts::-webkit-scrollbar{display:none}
+.late-opts .chipbtn{flex:none}
+.late-opts .chipbtn[aria-pressed="true"]{background:var(--ink);color:#fbf6ea}
+.t s.was{color:var(--ink-2)}
+
 /* ---------- Footer ---------- */
 .foot{max-width:560px;margin:0 auto;padding:8px 20px calc(28px + env(safe-area-inset-bottom));color:var(--ink-2);font-size:13px;text-align:center}
 .foot p{margin:0}
